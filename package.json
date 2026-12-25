@@ -1,28 +1,61 @@
 {
   "name": "au-postcode",
   "version": "1.1.0",
-  "description": "Search Australian postcodes and get states",
-  "main": "index.js",
-  "scripts": {
-    "test": "mocha --require babel-core/register --require babel-polyfill --recursive"
-  },
-  "keywords": [
-    "Australia",
-    "postcode",
-    "state"
-  ],
-  "author": "Sean Amarasinghe <szaranger@yahoo.com>",
+  "description": "Get the Australian state or territory for a postcode",
   "license": "ISC",
+  "author": "Sean Amarasinghe <szaranger@yahoo.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/szaranger/au-postcode.git"
   },
-  "dependencies": {
-    "babel-core": "^6.26.3",
-    "babel-plugin-add-module-exports": "^1.0.2",
-    "babel-polyfill": "^6.26.0",
-    "babel-preset-env": "^1.7.0",
+  "keywords": [
+    "australia",
+    "postcode",
+    "state",
+    "territory",
+    "au"
+  ],
+  "packageManager": "pnpm@10.8.1",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "mocha -r tsx/cjs \"test/**/*.ts\"",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "prepublishOnly": "pnpm run clean && pnpm run build && pnpm run typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/chai": "^4.3.0",
+    "@types/mocha": "^10.0.10",
     "chai": "^4.2.0",
-    "mocha": "^6.2.0"
+    "mocha": "^6.2.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@biomejs/biome",
+      "esbuild"
+    ]
   }
 }

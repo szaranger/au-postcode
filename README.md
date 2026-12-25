@@ -1,13 +1,69 @@
-# AU Postcode
+# au-postcode
 
-Get the corresponding Australian state by postcode
+Get the Australian state or territory for a postcode.
 
-## How to use
+**[View website](https://szaranger.github.io/au-postcode/)**
 
-```js
-import { getStateByPostcode } from "au-poscode";
+Uses a bundled postcode dataset derived from [schappim/australian-postcodes](https://github.com/schappim/australian-postcodes) (snapshot `2026-05-27`) for postcode-level lookups, with a standard range fallback for postcodes not present in that dataset.
 
-const postcode = getStateByPostcode("3000");
+## Install
 
-consoel.log(postcode); // Melbourne
+```bash
+pnpm add au-postcode
+# or
+npm install au-postcode
 ```
+
+## Usage
+
+```ts
+import { getStateByPostcode, getStatesByPostcode } from "au-postcode";
+
+getStateByPostcode("3000"); // "VIC"
+getStateByPostcode("2000"); // "NSW"
+getStateByPostcode("0800"); // "NT"
+
+// Border postcodes can span multiple states/territories
+getStateByPostcode("2611"); // "Unknown Postcode" (ambiguous)
+getStatesByPostcode("2611"); // ["ACT", "NSW"]
+getStatesByPostcode("0872"); // ["NT", "SA", "WA"]
+
+getStateByPostcode("0000"); // "Unknown Postcode"
+getStatesByPostcode("0000"); // []
+```
+
+## API
+
+### `getStateByPostcode(postcode: string): PostcodeLookupResult`
+
+- `postcode` must be a 4-digit Australian postcode string (surrounding whitespace is ignored).
+- Returns one of: `"ACT" | "NSW" | "NT" | "QLD" | "SA" | "TAS" | "VIC" | "WA" | "Unknown Postcode"`.
+- Returns `"Unknown Postcode"` for invalid input, unknown postcodes, and **ambiguous multi-state postcodes**.
+
+### `getStatesByPostcode(postcode: string): AustralianState[]`
+
+- Returns all matching states/territories for a postcode.
+- Returns `[]` for invalid or unknown postcodes.
+- Returns multiple entries for border postcodes (e.g. `2611 -> ["ACT", "NSW"]`).
+
+## Data and edge cases
+
+- Postcode lookups are data-backed (bundled in `src/postcode-states.ts`) and include known multi-state border postcodes.
+- For postcodes missing from the bundled dataset, the library falls back to standard Australian postcode ranges.
+- True **address-level** disambiguation (same postcode, different state depending on locality/address) is out of scope for a postcode-only API; use `getStatesByPostcode()` to detect ambiguity and an address-level data source (e.g. Australia Post PAF / address validation API) when you need a definitive answer.
+
+## Development
+
+```bash
+pnpm install
+pnpm run lint
+pnpm run typecheck
+pnpm test
+pnpm run build
+```
+
+## License
+
+ISC
+
+Postcode data is derived from [schappim/australian-postcodes](https://github.com/schappim/australian-postcodes) (MIT-style "as-is", see upstream repository).
