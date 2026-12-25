@@ -62,6 +62,13 @@ pnpm test
 pnpm run build
 ```
 
+### GitHub Pages deployment
+
+Before deploying, a repository administrator must enable Pages in **Settings → Pages**
+and select **GitHub Actions** as the build and deployment source. The deploy workflow
+runs on pushes to `master` or `main` and can also be started from the Actions tab.
+If a deployment failed before Pages was enabled, rerun the failed job after configuring it.
+
 ## License
 
 ISC
